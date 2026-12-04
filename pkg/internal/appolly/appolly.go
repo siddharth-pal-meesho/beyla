@@ -80,6 +80,9 @@ func New(ctx context.Context, ctxInfo *global.ContextInfo, config *beyla.Config,
 		&obiCfg.Attributes.Kubernetes,
 		processEventsHostDecorated,
 		processEventsKubeDecorated,
+		// routes.catalog: each process follows its service's own route list,
+		// keyed by its pod's service and env labels. No-op without a catalog URL.
+		transform.WithRouteCatalog(obiCfg.Routes),
 	))
 
 	processEventsDockerDecorated := msg2.QueueFromConfig[exec.ProcessEvent](config.AsOBI(), "processEventsDockerDecorated")
